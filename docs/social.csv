@@ -1,0 +1,5 @@
+task,xmlward,xmllint,lxml
+OSM 97 MB parse (streams),0.72,4.36,6.17
+OSM 97 MB --format,2.11,5.98,7.07
+OSM 97 MB XPath,1.94,5.42,6.86
+OSM 97 MB --c14n,2.38,6.79,8.59

@@ -15,7 +15,7 @@
   "lxml": "6.1.3",
   "lxml_libxml2": "2.14.6",
   "xmlward": "xmlward 0.1.0",
-  "xmllint": "/home/orca/xmllint-ref/x/usr/bin/xmllint: using libxml version 21504",
+  "xmllint": "xmllint: using libxml version 21504",
   "files": {
    "wiki": 124247347,
    "osm": 97427637,

@@ -5,6 +5,8 @@ and built with the compiler's memory-safety proof check, it never reads external
 against entity-expansion bombs, deep nesting and oversized tokens. One ~1.1 MB static Linux binary, no libxml2, no dependencies.
 Use it where you parse untrusted XML: SAML, SVG, RSS/Atom, SOAP, sitemaps, Office files.
 
+![xmlward: speed on a 97 MB OpenStreetMap file](docs/social-preview.png)
+
 ![xmlward check on three hostile samples](docs/hero.svg)
 
 ```sh

@@ -1,6 +1,5 @@
 # Launch kit (nothing here has been published; the owner decides)
 
-Numbers marked `{...}` come from `bench/results.json` and `docs/conformance/*.json`; keep them in sync with the README.
 
 ## GitHub description (<= 350 characters)
 
@@ -16,11 +15,11 @@ libxml2's own README says: not recommended for untrusted data, security reports 
 
 I wrote an xmllint replacement in Rattle (Anthropic's proof-checked language): one static binary, no external entities or network by default, hard limits on depth/entity expansion.
 
-- W3C XML suite: {100%} of {1,926} well-formedness tests (opt-in DTD loading), {96.9%} by default
-- {x} faster than xmllint on a {97} MB OSM file, {y} MB instead of {z} MB
+- W3C XML suite: 100% of 1,926 well-formedness tests (opt-in DTD loading), 96.9% by default
+- 2.8x faster than xmllint (--format) on a 97 MB OSM file, 463 MB instead of 1427 MB
 - `xmlward check` flags XXE, bombs, SAML wrapping
 
-{repo link} + hero.svg
+https://github.com/babang1da/xmlward
 
 ## Show HN
 
@@ -31,9 +30,9 @@ I wanted an XML tool I could point at untrusted files (SAML responses, SVGs, RSS
 
 xmlward is one ~1 MB static binary in Rattle, the research language Anthropic published in December. It parses XML 1.0 + namespaces (UTF-8/16, entities, CDATA, DOCTYPE), and speaks xmllint's flags: `--noout --format --xpath --c14n --encode`, plus `--json` and `xmlward check`, which reports XXE attempts, entity bombs, external DTDs, SVG scripts, duplicate IDs and signature-wrapping hints. External entities and the network do not exist unless you pass `--loaddtd` (local files only, never network). Limits on depth, attributes, entity expansion and token size are on by default and configurable.
 
-Numbers (all reproducible, see bench/): {conformance}; {bench summary}. libxml2 is faster at {honest exception, if any}.
+Numbers (all reproducible, see bench/): W3C XML suite 100% with --loaddtd, 96.9% by default (libxml2 2.15: 99.4% / 96.8%); 1.2x to 3x faster than xmllint and lxml on three real files, 1.6 to 3.5x less memory when a tree is built. I found no row where libxml2 won, but that is three files on a loaded machine.
 
-What "proved" means: the compiler checked memory safety of the whole program relative to Rattle's model; it does not prove the parser is correct, and the compiler is a research preview that says it is not security audited. Fuzzing: {n} mutated inputs, no panic, and a differential check that streaming in 1-byte chunks gives the same events as one-shot parsing.
+What "proved" means: the compiler checked memory safety of the whole program relative to Rattle's model; it does not prove the parser is correct, and the compiler is a research preview that says it is not security audited. Fuzzing: 1.8M mutated inputs, no panic, and a differential check that streaming in 1-byte chunks gives the same events as one-shot parsing.
 
 Not there: DTD/XSD/RelaxNG validation, XInclude, XSLT, HTML mode, XPath 2.0. Feedback welcome, especially documents where it disagrees with xmllint.
 
