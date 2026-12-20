@@ -51,3 +51,4 @@ jobs:
         run: |
           echo '<a><b>1</b></a>' > t.xml
           docker run --rm -v "$PWD":/work -w /work ghcr.io/babang1da/xmlward:latest --xpath 'string(//b)' t.xml
+
