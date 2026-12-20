@@ -3,3 +3,4 @@ bench/data/
 .toolchain/
 *.log
 core.*
+.conformance/
