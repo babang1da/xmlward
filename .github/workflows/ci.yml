@@ -33,6 +33,7 @@ jobs:
         run: sudo apt-get install -y libxml2-utils >/dev/null && tests/run.sh
       - name: W3C conformance (must stay at 100% with --loaddtd and at least 96% by default)
         run: |
+          pip install --quiet lxml
           tests/fetch-conformance.sh
           python3 tests/conformance.py .conformance/xmlconf --cmd "$PWD/bin/xmlward --noout --no-ns --loaddtd" --ns-cmd "$PWD/bin/xmlward --noout --strict-namespace --loaddtd" --json conf-loaddtd.json | tee conf.txt
           python3 - <<'PY'
