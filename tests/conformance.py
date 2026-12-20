@@ -52,7 +52,7 @@ def run(cmd, path, timeout=20):
 def main():
     a = sys.argv[1:]
     if not a: print(__doc__); return 2
-    suite = a[0]; cmd = None; nscmd = None; label = 'run'; jout = None; fout = None
+    suite = os.path.abspath(a[0]); cmd = None; nscmd = None; label = 'run'; jout = None; fout = None
     i = 1
     while i < len(a):
         if a[i] == '--cmd': cmd = shlex.split(a[i+1]); i += 2
