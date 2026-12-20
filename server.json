@@ -2,12 +2,26 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.babang1da/xmlward",
   "title": "xmlward",
-  "description": "Safe XML for agents: XPath, XML to JSON, canonical XML, and a threat check for XXE, entity bombs and signature wrapping. One static binary.",
-  "repository": { "url": "https://github.com/babang1da/xmlward", "source": "github" },
+  "description": "Safe XML for agents: XPath, XML to JSON, C14N, XXE and entity-bomb check. One static binary.",
+  "repository": {
+    "url": "https://github.com/babang1da/xmlward",
+    "source": "github"
+  },
   "websiteUrl": "https://github.com/babang1da/xmlward#readme",
   "version": "0.1.0",
   "packages": [
-    { "registryType": "oci", "identifier": "ghcr.io/babang1da/xmlward:0.1.0", "transport": { "type": "stdio" },
-      "packageArguments": [ { "type": "positional", "value": "mcp" } ] }
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/babang1da/xmlward:0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ]
+    }
   ]
 }
