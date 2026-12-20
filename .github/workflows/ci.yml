@@ -1,0 +1,64 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      TC: ${{ github.workspace }}/.toolchain
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cache the verified Rattle toolchain
+        id: tc
+        uses: actions/cache@v4
+        with:
+          path: .toolchain/xa
+          key: rattle-toolchain-${{ hashFiles('scripts/fetch-toolchain.sh') }}
+      - name: Fetch and verify the toolchain (cache miss only)
+        if: steps.tc.outputs.cache-hit != 'true'
+        run: |
+          scripts/fetch-toolchain.sh "$TC"
+          rm -rf "$TC/a" "$TC/b" "$TC/xb"
+      - name: Check the compiler hash
+        run: |
+          ln -sfn "$TC/xa/rattle-x86_64-linux" "$TC/rattle"
+          echo "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0  $TC/rattle/bin/rattle" | sha256sum -c -
+      - name: Build (no proof check, faster)
+        run: XW_UNPROVED=1 scripts/build.sh "$TC/rattle"
+      - name: Regression tests
+        run: sudo apt-get install -y libxml2-utils >/dev/null && tests/run.sh
+      - name: W3C conformance (must stay at 100% with --loaddtd and at least 96% by default)
+        run: |
+          tests/fetch-conformance.sh
+          python3 tests/conformance.py .conformance/xmlconf --cmd "$PWD/bin/xmlward --noout --no-ns --loaddtd" --ns-cmd "$PWD/bin/xmlward --noout --strict-namespace --loaddtd" --json conf-loaddtd.json | tee conf.txt
+          python3 - <<'PY'
+          import json
+          s = json.load(open('conf-loaddtd.json'))['summary']['xml']
+          assert s['pass'] == s['total'] and not s.get('crash'), s
+          PY
+      - name: Fuzz (200k mutations, must not panic)
+        run: tests/fuzz.sh 200000
+  proved:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push'
+    env:
+      TC: ${{ github.workspace }}/.toolchain
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        id: tc
+        with:
+          path: .toolchain/xa
+          key: rattle-toolchain-${{ hashFiles('scripts/fetch-toolchain.sh') }}
+      - if: steps.tc.outputs.cache-hit != 'true'
+        run: |
+          scripts/fetch-toolchain.sh "$TC"
+          rm -rf "$TC/a" "$TC/b" "$TC/xb"
+      - name: Build with the proof check (fails if the compiler gives no verdict)
+        run: |
+          ln -sfn "$TC/xa/rattle-x86_64-linux" "$TC/rattle"
+          scripts/build.sh "$TC/rattle"

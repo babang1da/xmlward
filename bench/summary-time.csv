@@ -1,0 +1,16 @@
+case,xmlward,xmllint,lxml
+wiki parse,0.471,1.283,1.378
+wiki stream,0.442,0.851,1.800
+wiki format,1.137,1.542,1.827
+wiki xpath,1.082,2.053,1.902
+wiki c14n,1.233,2.039,2.273
+osm parse,0.722,4.360,6.169
+osm stream,0.825,1.912,7.490
+osm format,2.114,5.976,7.068
+osm xpath,1.936,5.415,6.855
+osm c14n,2.377,6.790,8.588
+svg parse,0.137,0.620,0.656
+svg stream,0.154,0.375,0.991
+svg format,0.374,0.847,1.094
+svg xpath,0.377,0.959,0.894
+svg c14n,1.198,1.970,1.490

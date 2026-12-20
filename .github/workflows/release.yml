@@ -1,0 +1,45 @@
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+  packages: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      TC: ${{ github.workspace }}/.toolchain
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        id: tc
+        with:
+          path: .toolchain/xa
+          key: rattle-toolchain-${{ hashFiles('scripts/fetch-toolchain.sh') }}
+      - if: steps.tc.outputs.cache-hit != 'true'
+        run: |
+          scripts/fetch-toolchain.sh "$TC"
+          rm -rf "$TC/a" "$TC/b" "$TC/xb"
+      - name: Build the proved O3 binary
+        run: |
+          ln -sfn "$TC/xa/rattle-x86_64-linux" "$TC/rattle"
+          scripts/build.sh "$TC/rattle"
+      - name: Test the release binary
+        run: sudo apt-get install -y libxml2-utils >/dev/null && tests/run.sh
+      - name: Checksums
+        run: |
+          cp bin/xmlward xmlward-linux-x86_64
+          sha256sum xmlward-linux-x86_64 > xmlward-linux-x86_64.sha256
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            xmlward-linux-x86_64
+            xmlward-linux-x86_64.sha256
+      - name: Container image
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          tag=${GITHUB_REF_NAME#v}
+          docker build -t ghcr.io/babang1da/xmlward:$tag -t ghcr.io/babang1da/xmlward:latest .
+          docker push ghcr.io/babang1da/xmlward:$tag
+          docker push ghcr.io/babang1da/xmlward:latest

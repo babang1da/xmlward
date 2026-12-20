@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="515" viewBox="0 0 1000 515" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="12">
+<rect width="1000" height="515" rx="10" fill="#1a1b26"/><circle cx="22" cy="20" r="6" fill="#f7768e"/><circle cx="42" cy="20" r="6" fill="#e0af68"/><circle cx="62" cy="20" r="6" fill="#9ece6a"/>
+<text x="500" y="24" fill="#565f89" text-anchor="middle">xmlward: memory-safe xmllint replacement</text>
+<text x="18" y="52" fill="#9ece6a" xml:space="preserve">$ xmlward check billion_laughs.xml</text>
+<text x="18" y="69" fill="#f7768e" xml:space="preserve">  [HIGH] entity-bomb: entity &#x27;lol9&#x27; expands to 2.8 GB (x3821656 the 785-byte input, nesting depth 9): billion-laughs</text>
+<text x="18" y="86" fill="#f7768e" xml:space="preserve">        style entity expansion bomb (line 13)</text>
+<text x="18" y="103" fill="#f7768e" xml:space="preserve">  [HIGH] entity-quadratic: references to entities in the content expand to more than 19.1 MB so far (e.g. &#x27;&amp;lol9;&#x27; is</text>
+<text x="18" y="120" fill="#f7768e" xml:space="preserve">        2.8 GB each): quadratic blowup (line 14)</text>
+<text x="18" y="137" fill="#f7768e" xml:space="preserve">  [HIGH] limit-exceeded: entity expansion limit exceeded (--max-expansion) (entity expansion exceeded the limit:</text>
+<text x="18" y="154" fill="#f7768e" xml:space="preserve">        billion-laughs or quadratic-blowup payload) (line 14)</text>
+<text x="18" y="171" fill="#7aa2f7" xml:space="preserve">  [LOW] doctype: DOCTYPE &#x27;lolz&#x27; present: untrusted XML rarely needs one (xmlward --forbid-dtd rejects it) (line 13)</text>
+<text x="18" y="188" fill="#c0caf5" xml:space="preserve">  result: 3 high, 0 medium, 1 low; 1 elements, 785 bytes, max depth 1 -&gt; unsafe to process with a default-configured</text>
+<text x="18" y="205" fill="#c0caf5" xml:space="preserve">        parser</text>
+<text x="18" y="222" fill="#a9b1d6" xml:space="preserve"></text>
+<text x="18" y="239" fill="#9ece6a" xml:space="preserve">$ xmlward check xxe_file.xml</text>
+<text x="18" y="256" fill="#f7768e" xml:space="preserve">  [HIGH] xxe: external general entity &#x27;xxe&#x27; -&gt; &#x27;file:///etc/passwd&#x27; (local file read): XXE attempt (line 2)</text>
+<text x="18" y="273" fill="#f7768e" xml:space="preserve">  [HIGH] xxe-use: document content references external entity &#x27;&amp;xxe;&#x27; -&gt; &#x27;file:///etc/passwd&#x27;: the file or URL would</text>
+<text x="18" y="290" fill="#f7768e" xml:space="preserve">        be inlined into the parsed text (line 3)</text>
+<text x="18" y="307" fill="#7aa2f7" xml:space="preserve">  [LOW] doctype: DOCTYPE &#x27;foo&#x27; present: untrusted XML rarely needs one (xmlward --forbid-dtd rejects it) (line 2)</text>
+<text x="18" y="324" fill="#c0caf5" xml:space="preserve">  result: 2 high, 0 medium, 1 low; 1 elements, 98 bytes, max depth 1 -&gt; unsafe to process with a default-configured</text>
+<text x="18" y="341" fill="#c0caf5" xml:space="preserve">        parser</text>
+<text x="18" y="358" fill="#a9b1d6" xml:space="preserve"></text>
+<text x="18" y="375" fill="#9ece6a" xml:space="preserve">$ xmlward check saml_wrapping.xml</text>
+<text x="18" y="392" fill="#f7768e" xml:space="preserve">  [HIGH] duplicate-id: duplicate ID &#x27;good1&#x27; on &lt;Assertion&gt; (first on &lt;Assertion&gt; at line 3): classic XML signature</text>
+<text x="18" y="409" fill="#f7768e" xml:space="preserve">        wrapping setup (line 7)</text>
+<text x="18" y="426" fill="#e0af68" xml:space="preserve">  [MEDIUM] sig-multiple-signed-name: the signed element &lt;Assertion&gt; appears 3 times in the document: signature</text>
+<text x="18" y="443" fill="#e0af68" xml:space="preserve">        wrapping risk if the application reads a different one than the one verified (line 4)</text>
+<text x="18" y="460" fill="#c0caf5" xml:space="preserve">  result: 1 high, 1 medium, 0 low; 13 elements, 663 bytes, max depth 5 -&gt; unsafe to process with a default-configured</text>
+<text x="18" y="477" fill="#c0caf5" xml:space="preserve">        parser</text>
+<text x="18" y="494" fill="#a9b1d6" xml:space="preserve"></text>
+</svg>

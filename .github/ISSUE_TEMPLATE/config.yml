@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security problem in xmlward itself
+    url: https://github.com/babang1da/xmlward/security/advisories/new
+    about: Please report vulnerabilities privately through a security advisory, not a public issue.

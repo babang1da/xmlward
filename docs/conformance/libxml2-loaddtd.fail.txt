@@ -1,0 +1,11 @@
+not-wf-ext-sa-001	not-wf	accept	xmltest/not-wf/ext-sa/001.xml	Tests the
+not-wf-ext-sa-002	not-wf	accept	xmltest/not-wf/ext-sa/002.xml	External entities have "text declarations", which do not permit the "standalone=..." attribute that'
+not-wf-ext-sa-003	not-wf	accept	xmltest/not-wf/ext-sa/003.xml	Only one text declaration is permitted; a second one looks like an illegal processing instruction (t
+encoding07	not-wf	accept	sun/not-wf/encoding07.xml	Text declarations (which optionally begin any external entity) are required to have "encoding=...".
+ibm-not-wf-P77-ibm77n01.xml	not-wf	accept	ibm/not-wf/P77/ibm77n01.xml	Tests TextDecl with wrong field ordering. The VersionInfo occurs after the EncodingDecl in the TextD
+ibm-not-wf-P77-ibm77n02.xml	not-wf	accept	ibm/not-wf/P77/ibm77n02.xml	Tests TextDecl with wrong key word. The string "XML" is used in the beginning sequence in the TextDe
+ibm-not-wf-P78-ibm78n01.xml	not-wf	accept	ibm/not-wf/P78/ibm78n01.xml	Tests extParsedEnt with wrong field ordering. The TextDecl occurs after the content in the file ibm7
+ibm-not-wf-P78-ibm78n02.xml	not-wf	accept	ibm/not-wf/P78/ibm78n02.xml	Tests extParsedEnt with extra field. A blank line occurs before the TextDecl in the file ibm78n02.en
+rmt-e2e-38	not-wf	accept	eduni/errata-2e/E38.xml	XML 1.0 document refers to 1.1 entity
+hst-lhs-007	not-wf	accept	eduni/misc/007.xml	UTF-8 BOM plus xml decl of iso-8859-1 incompatible
+hst-lhs-008	not-wf	accept	eduni/misc/008.xml	UTF-16 BOM plus xml decl of utf-8 (using UTF-16 coding) incompatible

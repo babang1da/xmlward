@@ -1,0 +1,46 @@
+{
+ "label": "xmlward --loaddtd",
+ "summary": {
+  "xml": {
+   "total": 1926,
+   "pass": 1926,
+   "pct": 100.0
+  },
+  "xml/not-wf": {
+   "total": 993,
+   "pass": 993,
+   "pct": 100.0
+  },
+  "xml/invalid": {
+   "total": 212,
+   "pass": 212,
+   "pct": 100.0
+  },
+  "xml/valid": {
+   "total": 721,
+   "pass": 721,
+   "pct": 100.0
+  },
+  "ns": {
+   "total": 48,
+   "pass": 48,
+   "pct": 100.0
+  },
+  "ns/valid": {
+   "total": 7,
+   "pass": 7,
+   "pct": 100.0
+  },
+  "ns/not-wf": {
+   "total": 24,
+   "pass": 24,
+   "pct": 100.0
+  },
+  "ns/invalid": {
+   "total": 17,
+   "pass": 17,
+   "pct": 100.0
+  }
+ },
+ "failures": []
+}

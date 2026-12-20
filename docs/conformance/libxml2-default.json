@@ -1,0 +1,476 @@
+{
+ "label": "libxml2 2.15.4 xmllint (defaults)",
+ "summary": {
+  "xml": {
+   "total": 1926,
+   "pass": 1865,
+   "fail": 61,
+   "pct": 96.83
+  },
+  "xml/not-wf": {
+   "total": 993,
+   "pass": 932,
+   "fail": 61,
+   "pct": 93.86
+  },
+  "xml/invalid": {
+   "total": 212,
+   "pass": 212,
+   "pct": 100.0
+  },
+  "xml/valid": {
+   "total": 721,
+   "pass": 721,
+   "pct": 100.0
+  },
+  "ns": {
+   "total": 48,
+   "pass": 48,
+   "pct": 100.0
+  },
+  "ns/valid": {
+   "total": 7,
+   "pass": 7,
+   "pct": 100.0
+  },
+  "ns/not-wf": {
+   "total": 24,
+   "pass": 24,
+   "pct": 100.0
+  },
+  "ns/invalid": {
+   "total": 17,
+   "pass": 17,
+   "pct": 100.0
+  }
+ },
+ "failures": [
+  [
+   "not-wf-not-sa-001",
+   "not-wf",
+   "accept",
+   "xmltest/not-wf/not-sa/001.xml",
+   "Conditional sections must be properly terminated (\"]>\" used instead of \"]]>\")."
+  ],
+  [
+   "not-wf-not-sa-003",
+   "not-wf",
+   "accept",
+   "xmltest/not-wf/not-sa/003.xml",
+   "Conditional sections must be properly terminated (\"]]>\" omitted)."
+  ],
+  [
+   "not-wf-not-sa-004",
+   "not-wf",
+   "accept",
+   "xmltest/not-wf/not-sa/004.xml",
+   "Conditional sections must be properly terminated (\"]]>\" omitted)."
+  ],
+  [
+   "not-wf-not-sa-006",
+   "not-wf",
+   "accept",
+   "xmltest/not-wf/not-sa/006.xml",
+   "Conditional sections need a '[' after the INCLUDE or IGNORE."
+  ],
+  [
+   "not-wf-not-sa-007",
+   "not-wf",
+   "accept",
+   "xmltest/not-wf/not-sa/007.xml",
+   "A <!DOCTYPE ...> declaration may not begin any external entity; it's only found once, in the documen"
+  ],
+  [
+   "not-wf-not-sa-008",
+   "not-wf",
+   "accept",
+   "xmltest/not-wf/not-sa/008.xml",
+   "In DTDs, the '%' character must be part of a parameter entity reference."
+  ],
+  [
+   "not-wf-not-sa-009",
+   "not-wf",
+   "accept",
+   "xmltest/not-wf/not-sa/009.xml",
+   "This test violates WFC:PE Between Declarations in Production 28a. The last character of a markup dec"
+  ],
+  [
+   "not-wf-ext-sa-001",
+   "not-wf",
+   "accept",
+   "xmltest/not-wf/ext-sa/001.xml",
+   "Tests the"
+  ],
+  [
+   "not-wf-ext-sa-002",
+   "not-wf",
+   "accept",
+   "xmltest/not-wf/ext-sa/002.xml",
+   "External entities have \"text declarations\", which do not permit the \"standalone=...\" attribute that'"
+  ],
+  [
+   "not-wf-ext-sa-003",
+   "not-wf",
+   "accept",
+   "xmltest/not-wf/ext-sa/003.xml",
+   "Only one text declaration is permitted; a second one looks like an illegal processing instruction (t"
+  ],
+  [
+   "cond01",
+   "not-wf",
+   "accept",
+   "sun/not-wf/cond01.xml",
+   "Only INCLUDE and IGNORE are conditional section keywords"
+  ],
+  [
+   "cond02",
+   "not-wf",
+   "accept",
+   "sun/not-wf/cond02.xml",
+   "Must have keyword in conditional sections"
+  ],
+  [
+   "decl01",
+   "not-wf",
+   "accept",
+   "sun/not-wf/decl01.xml",
+   "External entities may not have standalone decls."
+  ],
+  [
+   "dtd07",
+   "not-wf",
+   "accept",
+   "sun/not-wf/dtd07.xml",
+   "Text declarations (which optionally begin any external entity) are required to have \"encoding=...\"."
+  ],
+  [
+   "encoding07",
+   "not-wf",
+   "accept",
+   "sun/not-wf/encoding07.xml",
+   "Text declarations (which optionally begin any external entity) are required to have \"encoding=...\"."
+  ],
+  [
+   "o-p09fail1",
+   "not-wf",
+   "accept",
+   "oasis/p09fail1.xml",
+   "EntityValue excludes '%'"
+  ],
+  [
+   "o-p09fail2",
+   "not-wf",
+   "accept",
+   "oasis/p09fail2.xml",
+   "EntityValue excludes '&'"
+  ],
+  [
+   "o-p30fail1",
+   "not-wf",
+   "accept",
+   "oasis/p30fail1.xml",
+   "An XML declaration is not the same as a TextDecl"
+  ],
+  [
+   "o-p31fail1",
+   "not-wf",
+   "accept",
+   "oasis/p31fail1.xml",
+   "external subset excludes doctypedecl"
+  ],
+  [
+   "o-p61fail1",
+   "not-wf",
+   "accept",
+   "oasis/p61fail1.xml",
+   "no other types, including TEMP, which is valid in SGML"
+  ],
+  [
+   "o-p62fail1",
+   "not-wf",
+   "accept",
+   "oasis/p62fail1.xml",
+   "INCLUDE must be upper case"
+  ],
+  [
+   "o-p62fail2",
+   "not-wf",
+   "accept",
+   "oasis/p62fail2.xml",
+   "no spaces in terminating delimiter"
+  ],
+  [
+   "o-p63fail1",
+   "not-wf",
+   "accept",
+   "oasis/p63fail1.xml",
+   "IGNORE must be upper case"
+  ],
+  [
+   "o-p63fail2",
+   "not-wf",
+   "accept",
+   "oasis/p63fail2.xml",
+   "delimiters must be balanced"
+  ],
+  [
+   "o-p64fail1",
+   "not-wf",
+   "accept",
+   "oasis/p64fail1.xml",
+   "section delimiters must balance"
+  ],
+  [
+   "o-p64fail2",
+   "not-wf",
+   "accept",
+   "oasis/p64fail2.xml",
+   "section delimiters must balance"
+  ],
+  [
+   "ibm-not-wf-p28a-ibm28an01.xml",
+   "not-wf",
+   "accept",
+   "ibm/not-wf/p28a/ibm28an01.xml",
+   "This test violates WFC:PE Between Declarations in Production 28a. The last character of a markup dec"
+  ],
+  [
+   "ibm-not-wf-P30-ibm30n01.xml",
+   "not-wf",
+   "accept",
+   "ibm/not-wf/P30/ibm30n01.xml",
+   "Tests extSubset with wrong field ordering. In the file \"ibm30n01.dtd\", the TextDecl occurs after the"
+  ],
+  [
+   "ibm-not-wf-P31-ibm31n01.xml",
+   "not-wf",
+   "accept",
+   "ibm/not-wf/P31/ibm31n01.xml",
+   "Tests extSubsetDecl with an illegal field. A general entity reference occurs in file \"ibm31n01.dtd\"."
+  ],
+  [
+   "ibm-not-wf-P61-ibm61n01.xml",
+   "not-wf",
+   "accept",
+   "ibm/not-wf/P61/ibm61n01.xml",
+   "Tests conditionalSect with a wrong option. The word \"NOTINCLUDE\" is used as part of an option which "
+  ],
+  [
+   "ibm-not-wf-P62-ibm62n01.xml",
+   "not-wf",
+   "accept",
+   "ibm/not-wf/P62/ibm62n01.xml",
+   "Tests includeSect with wrong key word. The string \"include\" is used as a key word in the beginning s"
+  ],
+  [
+   "ibm-not-wf-P62-ibm62n02.xml",
+   "not-wf",
+   "accept",
+   "ibm/not-wf/P62/ibm62n02.xml",
+   "Tests includeSect with wrong beginning sequence. An extra \"[\" occurs in the beginning sequence in th"
+  ],
+  [
+   "ibm-not-wf-P62-ibm62n03.xml",
+   "not-wf",
+   "accept",
+   "ibm/not-wf/P62/ibm62n03.xml",
+   "Tests includeSect with wrong beginning sequence. A wrong character \"?\" occurs in the beginning seque"
+  ],
+  [
+   "ibm-not-wf-P62-ibm62n04.xml",
+   "not-wf",
+   "accept",
+   "ibm/not-wf/P62/ibm62n04.xml",
+   "Tests includeSect with a required field missing. The key word \"INCLUDE\" is missing in the includeSec"
+  ],
+  [
+   "ibm-not-wf-P62-ibm62n05.xml",
+   "not-wf",
+   "accept",
+   "ibm/not-wf/P62/ibm62n05.xml",
+   "Tests includeSect with a required field missing. The \"[\" is missing after the key word \"INCLUDE\" in "
+  ],
+  [
+   "ibm-not-wf-P62-ibm62n06.xml",
+   "not-wf",
+   "accept",
+   "ibm/not-wf/P62/ibm62n06.xml",
+   "Tests includeSect with wrong field ordering. The two external subset declarations occur before the k"
+  ],
+  [
+   "ibm-not-wf-P62-ibm62n07.xml",
+   "not-wf",
+   "accept",
+   "ibm/not-wf/P62/ibm62n07.xml",
+   "Tests includeSect with a required field missing. The closing sequence \"]](greater than)\" is missing "
+  ],
+  [
+   "ibm-not-wf-P62-ibm62n08.xml",
+   "not-wf",
+   "accept",
+   "ibm/not-wf/P62/ibm62n08.xml",
+   "Tests includeSect with a required field missing. One \"]\" is missing in the closing sequence in the i"
+  ],
+  [
+   "ibm-not-wf-P63-ibm63n01.xml",
+   "not-wf",
+   "accept",
+   "ibm/not-wf/P63/ibm63n01.xml",
+   "Tests ignoreSect with wrong key word. The string \"ignore\" is used as a key word in the beginning seq"
+  ],
+  [
+   "ibm-not-wf-P63-ibm63n02.xml",
+   "not-wf",
+   "accept",
+   "ibm/not-wf/P63/ibm63n02.xml",
+   "Tests ignoreSect with wrong beginning sequence. An extra \"[\" occurs in the beginning sequence in the"
+  ],
+  [
+   "ibm-not-wf-P63-ibm63n03.xml",
+   "not-wf",
+   "accept",
+   "ibm/not-wf/P63/ibm63n03.xml",
+   "Tests ignoreSect with wrong beginning sequence. A wrong character \"?\" occurs in the beginning sequen"
+  ],
+  [
+   "ibm-not-wf-P63-ibm63n04.xml",
+   "not-wf",
+   "accept",
+   "ibm/not-wf/P63/ibm63n04.xml",
+   "Tests ignoreSect with a required field missing. The key word \"IGNORE\" is missing in the ignoreSect i"
+  ],
+  [
+   "ibm-not-wf-P63-ibm63n05.xml",
+   "not-wf",
+   "accept",
+   "ibm/not-wf/P63/ibm63n05.xml",
+   "Tests ignoreSect with a required field missing. The \"[\" is missing after the key word \"IGNORE\" in th"
+  ],
+  [
+   "ibm-not-wf-P63-ibm63n06.xml",
+   "not-wf",
+   "accept",
+   "ibm/not-wf/P63/ibm63n06.xml",
+   "Tests includeSect with wrong field ordering. The two external subset declarations occur before the k"
+  ],
+  [
+   "ibm-not-wf-P63-ibm63n07.xml",
+   "not-wf",
+   "accept",
+   "ibm/not-wf/P63/ibm63n07.xml",
+   "Tests ignoreSect with a required field missing. The closing sequence \"]](greater than)\" is missing i"
+  ],
+  [
+   "ibm-not-wf-P64-ibm64n01.xml",
+   "not-wf",
+   "accept",
+   "ibm/not-wf/P64/ibm64n01.xml",
+   "Tests ignoreSectContents with wrong beginning sequence. The \"?\" occurs in beginning sequence the ign"
+  ],
+  [
+   "ibm-not-wf-P64-ibm64n02.xml",
+   "not-wf",
+   "accept",
+   "ibm/not-wf/P64/ibm64n02.xml",
+   "Tests ignoreSectContents with a required field missing.The closing sequence is missing in the ignore"
+  ],
+  [
+   "ibm-not-wf-P64-ibm64n03.xml",
+   "not-wf",
+   "accept",
+   "ibm/not-wf/P64/ibm64n03.xml",
+   "Tests ignoreSectContents with a required field missing.The beginning sequence is missing in the igno"
+  ],
+  [
+   "ibm-not-wf-P65-ibm65n01.xml",
+   "not-wf",
+   "accept",
+   "ibm/not-wf/P65/ibm65n01.xml",
+   "Tests Ignore with illegal string included. The string \"]](greater than)\" is contained before \"this\" "
+  ],
+  [
+   "ibm-not-wf-P65-ibm65n02.xml",
+   "not-wf",
+   "accept",
+   "ibm/not-wf/P65/ibm65n02.xml",
+   "Tests Ignore with illegal string included. The string \"(less than)![\" is contained before \"this\" in "
+  ],
+  [
+   "ibm-not-wf-P77-ibm77n01.xml",
+   "not-wf",
+   "accept",
+   "ibm/not-wf/P77/ibm77n01.xml",
+   "Tests TextDecl with wrong field ordering. The VersionInfo occurs after the EncodingDecl in the TextD"
+  ],
+  [
+   "ibm-not-wf-P77-ibm77n02.xml",
+   "not-wf",
+   "accept",
+   "ibm/not-wf/P77/ibm77n02.xml",
+   "Tests TextDecl with wrong key word. The string \"XML\" is used in the beginning sequence in the TextDe"
+  ],
+  [
+   "ibm-not-wf-P77-ibm77n03.xml",
+   "not-wf",
+   "accept",
+   "ibm/not-wf/P77/ibm77n03.xml",
+   "Tests TextDecl with wrong closing sequence. The character \"greater than\" is used as the closing sequ"
+  ],
+  [
+   "ibm-not-wf-P77-ibm77n04.xml",
+   "not-wf",
+   "accept",
+   "ibm/not-wf/P77/ibm77n04.xml",
+   "Tests TextDecl with a required field missing. The closing sequence is missing in the TextDecl in the"
+  ],
+  [
+   "ibm-not-wf-P78-ibm78n01.xml",
+   "not-wf",
+   "accept",
+   "ibm/not-wf/P78/ibm78n01.xml",
+   "Tests extParsedEnt with wrong field ordering. The TextDecl occurs after the content in the file ibm7"
+  ],
+  [
+   "ibm-not-wf-P78-ibm78n02.xml",
+   "not-wf",
+   "accept",
+   "ibm/not-wf/P78/ibm78n02.xml",
+   "Tests extParsedEnt with extra field. A blank line occurs before the TextDecl in the file ibm78n02.en"
+  ],
+  [
+   "ibm-not-wf-P79-ibm79n01.xml",
+   "not-wf",
+   "accept",
+   "ibm/not-wf/P79/ibm79n01.xml",
+   "Tests extPE with wrong field ordering. The TextDecl occurs after the extSubsetDecl (the white space "
+  ],
+  [
+   "ibm-not-wf-P79-ibm79n02.xml",
+   "not-wf",
+   "accept",
+   "ibm/not-wf/P79/ibm79n02.xml",
+   "Tests extPE with extra field. A blank line occurs before the TextDecl in the file ibm78n02.ent."
+  ],
+  [
+   "rmt-e2e-38",
+   "not-wf",
+   "accept",
+   "eduni/errata-2e/E38.xml",
+   "XML 1.0 document refers to 1.1 entity"
+  ],
+  [
+   "hst-lhs-007",
+   "not-wf",
+   "accept",
+   "eduni/misc/007.xml",
+   "UTF-8 BOM plus xml decl of iso-8859-1 incompatible"
+  ],
+  [
+   "hst-lhs-008",
+   "not-wf",
+   "accept",
+   "eduni/misc/008.xml",
+   "UTF-16 BOM plus xml decl of utf-8 (using UTF-16 coding) incompatible"
+  ]
+ ]
+}
